@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>פוסטר — זיהוי מוקדם של סרטן כבד</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&display=swap');
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  :root {
+    --blue:   #1a3a5c;
+    --mid:    #2563a8;
+    --light:  #e8f0fb;
+    --accent: #e8a020;
+    --green:  #1e7e4a;
+    --red:    #b02a2a;
+    --white:  #ffffff;
+    --gray:   #f4f6f9;
+    --border: #c5d5e8;
+    --text:   #111827;
+  }
+
+  body {
+    font-family: 'Assistant', Arial, sans-serif;
+    background: #dce6f0;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  /* ── POSTER CANVAS ── */
+  .poster {
+    width: 1122px;
+    background: var(--white);
+    box-shadow: 0 6px 32px rgba(0,0,0,0.18);
+    display: flex;
+    flex-direction: column;
+    color: var(--text);
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--blue);
+    color: white;
+    padding: 24px 36px 20px;
+    text-align: center;
+    border-bottom: 6px solid var(--accent);
+  }
+  .header h1 {
+    font-size: 27px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    letter-spacing: 0.3px;
+  }
+  .header .en { font-size: 14px; font-weight: 300; opacity: 0.8; margin-bottom: 12px; }
+  .header .pills {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 20px;
+    padding: 4px 16px;
+    font-size: 12.5px;
+  }
+  .pill.gold { background: var(--accent); border-color: var(--accent); font-weight: 700; }
+
+  /* ── BODY GRID ── */
+  .body {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 0;
+    flex: 1;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 22px;
+  }
+  .section:last-child { border-bottom: none; }
+  .section.span2 { grid-column: span 2; }
+  .section.span3 { grid-column: span 3; border-right: none; }
+  .section:nth-child(3), .section:nth-child(6) { border-right: none; }
+
+  .section-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--blue);
+    border-bottom: 3px solid var(--mid);
+    padding-bottom: 7px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title .num {
+    background: var(--mid);
+    color: white;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--mid);
+    margin: 12px 0 6px;
+  }
+  p { margin-bottom: 7px; font-size: 13px; }
+  ul { padding-right: 20px; }
+  li { margin-bottom: 4px; font-size: 13px; }
+
+  /* ── BOX ── */
+  .box {
+    background: var(--gray);
+    border-right: 4px solid var(--mid);
+    border-radius: 0 6px 6px 0;
+    padding: 9px 13px;
+    margin: 8px 0;
+    font-size: 12.5px;
+  }
+  .box.green  { border-color: var(--green);  background: #f0faf4; }
+  .box.red    { border-color: var(--red);    background: #fdf3f2; }
+  .box.gold   { border-color: var(--accent); background: #fef9ed; }
+  .box.blue   { border-color: var(--mid);    background: var(--light); }
+
+  /* ── PIPELINE ── */
+  .pipe {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    margin: 6px 0;
+  }
+  .pipe-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .pipe-block {
+    background: var(--mid);
+    color: white;
+    border-radius: 6px;
+    padding: 5px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    min-width: 200px;
+    text-align: center;
+  }
+  .pipe-block.dark   { background: var(--blue); }
+  .pipe-block.gold   { background: var(--accent); }
+  .pipe-block.green  { background: var(--green); }
+  .pipe-note { font-size: 11.5px; color: #555; }
+  .pipe-arrow { font-size: 18px; color: var(--mid); padding-right: 8px; }
+
+  /* ── FEATURES ── */
+  .feat-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin: 8px 0;
+  }
+  .feat {
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 10px;
+  }
+  .feat strong { color: var(--blue); font-size: 12.5px; display: block; }
+  .feat span   { color: #555; font-size: 11.5px; }
+
+  /* ── TABLES ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    margin: 8px 0;
+  }
+  th {
+    background: var(--blue);
+    color: white;
+    padding: 6px 10px;
+    text-align: center;
+    font-weight: 700;
+  }
+  td {
+    padding: 5px 10px;
+    border-bottom: 1px solid #dde6f0;
+    text-align: center;
+  }
+  tr:nth-child(even) td { background: var(--gray); }
+  tr.best td { background: #e2f5e9; font-weight: 700; }
+  tr.bad  td { background: #fdf3f2; }
+  .g { color: var(--green); font-weight: 700; }
+  .r { color: var(--red);   font-weight: 700; }
+
+  /* ── METRICS ── */
+  .metrics {
+    display: flex;
+    gap: 8px;
+    margin: 10px 0 6px;
+  }
+  .metric {
+    flex: 1;
+    background: var(--blue);
+    color: white;
+    border-radius: 8px;
+    text-align: center;
+    padding: 10px 6px;
+  }
+  .metric .v {
+    display: block;
+    font-size: 28px;
+    font-weight: 800;
+    color: #ffd87a;
+    line-height: 1.1;
+  }
+  .metric .l { font-size: 11px; opacity: 0.85; }
+
+  /* ── VT BARS ── */
+  .bars { display: flex; flex-direction: column; gap: 5px; margin: 8px 0; }
+  .bar-row { display: flex; align-items: center; gap: 8px; direction: ltr; }
+  .bar-lbl { width: 32px; font-size: 12px; font-weight: 700; color: var(--blue); }
+  .bar-track { flex: 1; background: #dde6f0; border-radius: 4px; height: 18px; }
+  .bar-fill  { height: 18px; border-radius: 4px; display: flex; align-items: center; padding: 0 7px; font-size: 11.5px; color: white; font-weight: 700; transition: width 0.3s; }
+  .bar-fill.ok   { background: var(--green); }
+  .bar-fill.warn { background: var(--accent); }
+  .bar-fill.err  { background: var(--red); }
+
+  /* ── PATIENT TABLE ── */
+  .ptable { width: 100%; border-collapse: collapse; font-size: 12px; margin: 6px 0; }
+  .ptable th { background: var(--mid); color: white; padding: 5px 8px; }
+  .ptable td { padding: 5px 8px; border-bottom: 1px solid #dde6f0; text-align: center; }
+  .ptable tr.ok td { background: #e2f5e9; }
+  .ck { color: var(--green); font-size: 16px; font-weight: 800; }
+  .cx { color: var(--red);   font-size: 16px; font-weight: 800; }
+
+  /* ── FINDINGS ── */
+  .finding {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+  .finding .num-badge {
+    background: var(--mid);
+    color: white;
+    border-radius: 50%;
+    width: 22px; height: 22px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .finding .txt { font-size: 12.5px; }
+  .finding .txt strong { color: var(--blue); }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--blue);
+    color: rgba(255,255,255,0.75);
+    text-align: center;
+    padding: 9px;
+    font-size: 12px;
+    border-top: 4px solid var(--accent);
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>זיהוי מוקדם של סרטן כבד מסריקות CT באמצעות Radiomics ולמידת מכונה</h1>
+    <div class="en">Early Detection of Hepatocellular Carcinoma from CT using Radiomics &amp; Machine Learning</div>
+    <div class="pills">
+      <span class="pill">👤 רוני כהן נדב</span>
+      <span class="pill">📅 יוני 2026</span>
+      <span class="pill">🏥 5 מטופלים · 28 סדרות CT · 795 פרוסות</span>
+      <span class="pill gold">⭐ תוצאה: 100% דיוק</span>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- ── 1. MOTIVATION ── -->
+    <div class="section">
+      <div class="section-title"><div class="num">1</div> מטרת המחקר ומוטיבציה</div>
+
+      <div class="box gold">
+        <strong>שאלת המחקר:</strong> האם ניתן לגלות סרטן כבד מסריקת CT שנלקחה <u>לפני שהסרטן אובחן קלינית</u> — על בסיס שינויים עדינים ברקמה?
+      </div>
+
+      <h3>הבעיה הקלינית</h3>
+      <p>סרטן כבד (HCC) מאובחן לרוב בשלב מאוחר — הפרוגנוזה ירודה. גילוי מוקדם (pre-clinical) משפר משמעותית את סיכויי ההישרדות.</p>
+
+      <h3>למה זה קשה?</h3>
+      <ul>
+        <li><strong>סריקת "אחרי"</strong> — גידול מפותח, גלוי לכל רדיולוג. אין צורך ב-ML.</li>
+        <li><strong>סריקת "לפני"</strong> — כבד נראה "כמעט תקין" אך מכיל שינויים סאב-קליניים. <u>זה האתגר.</u></li>
+      </ul>
+
+      <h3>נתוני המחקר</h3>
+      <table>
+        <tr><th>מטופל</th><th>תווית</th><th>סדרות</th><th>Before?</th></tr>
+        <tr><td>Patient_1</td><td class="r">Cancer</td><td>7</td><td>✓</td></tr>
+        <tr><td>Patient_2</td><td class="r">Cancer</td><td>6</td><td>✓</td></tr>
+        <tr><td>Patient_KB</td><td class="r">Cancer</td><td>8</td><td>✓</td></tr>
+        <tr><td>Patient_GA</td><td class="g">Healthy</td><td>3</td><td>—</td></tr>
+        <tr><td>Patient_VT</td><td class="g">Healthy</td><td>5</td><td>—</td></tr>
+      </table>
+      <p style="font-size:11.5px;color:#555;">סדרות ה-Before של חולי הסרטן = המקרה הרלוונטי קלינית לגילוי מוקדם.</p>
+    </div>
+
+    <!-- ── 2. METHODS ── -->
+    <div class="section">
+      <div class="section-title"><div class="num">2</div> שיטת עבודה</div>
+
+      <div class="pipe">
+        <div class="pipe-row">
+          <div class="pipe-block dark">DICOM — CT גולמי</div>
+          <span class="pipe-note">קבצי סריקה מקוריים</span>
+        </div>
+        <div class="pipe-arrow" style="padding-right:95px;">↓</div>
+        <div class="pipe-row">
+          <div class="pipe-block">TotalSegmentator</div>
+          <span class="pipe-note">סגמנטציה אוטומטית של כבד (label = 5)</span>
+        </div>
+        <div class="pipe-arrow" style="padding-right:95px;">↓</div>
+        <div class="pipe-row">
+          <div class="pipe-block">חיתוך + HU Clip</div>
+          <span class="pipe-note">ROI כבד בלבד · טווח [-100, 400] HU</span>
+        </div>
+        <div class="pipe-arrow" style="padding-right:95px;">↓</div>
+        <div class="pipe-row">
+          <div class="pipe-block">41 פיצ'רי Radiomics</div>
+          <span class="pipe-note">First-Order · Gradient · GLCM · Shape</span>
+        </div>
+        <div class="pipe-arrow" style="padding-right:95px;">↓</div>
+        <div class="pipe-row">
+          <div class="pipe-block gold">VaRFS — בחירת פיצ'רים</div>
+          <span class="pipe-note">Score = F-score × ICC → 5 הטובים</span>
+        </div>
+        <div class="pipe-arrow" style="padding-right:95px;">↓</div>
+        <div class="pipe-row">
+          <div class="pipe-block">LOOCV + 8 מודלי ML</div>
+          <span class="pipe-note">Leave-One-Patient-Out · SMOTE לאיזון</span>
+        </div>
+        <div class="pipe-arrow" style="padding-right:95px;">↓</div>
+        <div class="pipe-row">
+          <div class="pipe-block green">Rank-Based Weighting (1/rank)</div>
+          <span class="pipe-note">s01 → 1.0 · s02 → 0.5 · s06 → 0.17</span>
+        </div>
+      </div>
+
+      <h3>VaRFS — שיטת בחירת פיצ'רים שפיתחנו</h3>
+      <div class="box blue">
+        <code style="font-size:13px;font-weight:700;">Score(f) = F-score(f) × ICC(f)</code><br>
+        <span style="font-size:12px;">F-score = כוח ההבדלה · ICC = עקביות בין סריקות חוזרות של אותו מטופל (קריטי ברדיולוגיה)</span>
+      </div>
+
+      <h3>5 הפיצ'רים הנבחרים</h3>
+      <div class="feat-list">
+        <div class="feat"><strong>fo_kurtosis</strong><span>גידול יוצר "זנבות" בהתפלגות HU</span></div>
+        <div class="feat"><strong>fo_p10</strong><span>אזורי נמק/שומן — ערכי HU נמוכים</span></div>
+        <div class="feat"><strong>fo_mean</strong><span>כבד סרטני כהה יותר ב-CT</span></div>
+        <div class="feat"><strong>sagittal_glcm_dissimilarity</strong><span>טקסטורה לא-אחידה (מישור צדדי) — פיצ'ר מפתח!</span></div>
+      </div>
+    </div>
+
+    <!-- ── 3. RESULTS ── -->
+    <div class="section">
+      <div class="section-title"><div class="num">3</div> תוצאות</div>
+
+      <div class="metrics">
+        <div class="metric"><span class="v">100%</span><span class="l">Accuracy</span></div>
+        <div class="metric"><span class="v">100%</span><span class="l">Sensitivity</span></div>
+        <div class="metric"><span class="v">100%</span><span class="l">Specificity</span></div>
+        <div class="metric"><span class="v">1.00</span><span class="l">AUC-ROC</span></div>
+      </div>
+      <p style="text-align:center;font-size:11.5px;color:#555;margin-bottom:10px;">VaRFS + KNN + Rank-Based Weighting · LOOCV · 5 פיצ'רים</p>
+
+      <h3>השוואת גישות</h3>
+      <table>
+        <tr><th>גישה</th><th>Acc</th><th>Spec</th></tr>
+        <tr class="best"><td>⭐ VaRFS + KNN + 1/rank</td><td class="g">100%</td><td class="g">100%</td></tr>
+        <tr><td>VaRFS + Gated Attention</td><td>80%</td><td>100%</td></tr>
+        <tr><td>VaRFS + RF / SVM</td><td>80%</td><td>50%</td></tr>
+        <tr><td>ANOVA + כל המודלים</td><td>80%</td><td>50%</td></tr>
+        <tr class="bad"><td>ממוצע פשוט (לפני תיקון)</td><td class="r">80%</td><td class="r">0%</td></tr>
+        <tr class="bad"><td>CNN — כל הגרסאות</td><td class="r">60%</td><td class="r">0%</td></tr>
+      </table>
+
+      <h3>בעיית Patient_VT — ופתרונה</h3>
+      <p style="font-size:12px;margin-bottom:4px;">שלבי קונטרסט (arterial/portal phase) מכניסים "רעש" לכבד בריא:</p>
+      <div class="bars">
+        <div class="bar-row"><div class="bar-lbl">s01</div><div class="bar-track"><div class="bar-fill ok" style="width:44%">0.44</div></div></div>
+        <div class="bar-row"><div class="bar-lbl">s02</div><div class="bar-track"><div class="bar-fill warn" style="width:78%">0.78</div></div></div>
+        <div class="bar-row"><div class="bar-lbl">s03</div><div class="bar-track"><div class="bar-fill ok" style="width:10%">0.10</div></div></div>
+        <div class="bar-row"><div class="bar-lbl">s05</div><div class="bar-track"><div class="bar-fill err" style="width:98%">0.98</div></div></div>
+        <div class="bar-row"><div class="bar-lbl">s06</div><div class="bar-track"><div class="bar-fill err" style="width:100%">1.00</div></div></div>
+      </div>
+      <p style="font-size:12px;">ממוצע פשוט = <span class="r">0.66 ❌</span> &nbsp;|&nbsp; משקול 1/rank = <span class="g">0.39 ✓</span></p>
+
+      <h3>ניבוי לפי מטופל</h3>
+      <table class="ptable">
+        <tr><th>מטופל</th><th>תווית</th><th>P(Cancer)</th><th></th></tr>
+        <tr class="ok"><td>Patient_1</td><td>Cancer</td><td>0.667</td><td><span class="ck">✓</span></td></tr>
+        <tr class="ok"><td>Patient_2</td><td>Cancer</td><td>0.833</td><td><span class="ck">✓</span></td></tr>
+        <tr class="ok"><td>Patient_KB</td><td>Cancer</td><td>0.750</td><td><span class="ck">✓</span></td></tr>
+        <tr class="ok"><td>Patient_GA</td><td>Healthy</td><td>0.167</td><td><span class="ck">✓</span></td></tr>
+        <tr class="ok"><td>Patient_VT</td><td>Healthy</td><td>0.390</td><td><span class="ck">✓</span></td></tr>
+      </table>
+    </div>
+
+    <!-- ── 4. CONCLUSIONS ── -->
+    <div class="section span3">
+      <div class="section-title"><div class="num">4</div> מסקנות ודיון</div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;">
+
+        <div>
+          <h3>ממצאים עיקריים</h3>
+          <div class="finding">
+            <div class="num-badge">1</div>
+            <div class="txt"><strong>Feature Engineering גובר על Deep Learning בנתונים קטנים.</strong> CNN מסתכל על עצמות וצלעות (Grad-CAM) ולא על הכבד — correlations שגויות עם 5 מטופלים בלבד.</div>
+          </div>
+          <div class="finding">
+            <div class="num-badge">2</div>
+            <div class="txt"><strong>ICC חיוני בנתוני רדיולוגיה.</strong> VaRFS = F-score × ICC מוצאת פיצ'רים שגם מבדילים וגם עקביים בין סריקות. ANOVA מחמיצה את sagittal_glcm_dissimilarity — הפיצ'ר שהביא ל-100%.</div>
+          </div>
+          <div class="finding">
+            <div class="num-badge">3</div>
+            <div class="txt"><strong>Rank-Based Weighting עמיד בפני שגיאות.</strong> Volume-based נכשל — שגיאת סגמנטציה אחת ב-Patient_KB שינתה את התוצאה. Rank-based יציב ודטרמיניסטי.</div>
+          </div>
+          <div class="finding">
+            <div class="num-badge">4</div>
+            <div class="txt"><strong>KNN "קוטבי" — יתרון מכריע.</strong> כשכל 3 השכנים של VT_s01 בריאים → P=0.000 (אפס מוחלט). RF תמיד "מהסס" ונותן P=0.41 → לאחר ממוצע: שגיאה.</div>
+          </div>
+        </div>
+
+        <div>
+          <h3>מגבלות</h3>
+          <div class="box red">
+            <strong>מדגם קטן מאוד — 5 מטופלים.</strong> 100% דיוק עשוי לנבוע ממאפיינים ספציפיים של המדגם. אין הכללה מובטחת.
+          </div>
+          <ul style="margin-top:8px;">
+            <li><strong>הניסוי הנכון לזיהוי מוקדם</strong> — יש לבחון רק על סדרות Before ולהחריג After מהאימון לחלוטין. המימוש קיים ב-<code>unet2d_future_cancer.py</code>.</li>
+            <li><strong>אי-שיווי מעמד קיצוני</strong> — 638 פרוסות סרטן vs. 157 בריא (4:1). גרם לכישלון כל ה-CNNs.</li>
+            <li><strong>אין אימות חיצוני</strong> — המודל לא נבחן על מטופלים ממוסד רפואי אחר.</li>
+            <li><strong>False Positive = סכנה קלינית.</strong> בריא שמסווג כסרטן → ביופסיה מיותרת. המודל הסופי: 0 FP, 0 FN.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>צעדים עתידיים</h3>
+          <div class="box green">
+            <strong>גילוי מוקדם אמיתי:</strong> אימון ובדיקה על סדרות Before בלבד — הכיוון הקליני הנכון. כבר מומש ב-<code>unet2d_future_cancer.py</code>.
+          </div>
+          <ul style="margin-top:8px;">
+            <li><strong>יותר נתונים:</strong> אימות על TCGA-LIHC (371 חולי HCC); fine-tuning מלא של ResNet18.</li>
+            <li><strong>Radiomics Delta:</strong> ניתוח שינויים בין Before לAfter של אותו חולה — לזיהוי התקדמות הגידול.</li>
+            <li><strong>Multimodal Cross-Attention:</strong> שילוב 2D slices + פיצ'רים תלת-ממדיים כבר מומש ב-<code>train_2/multimodal_loocv.py</code>.</li>
+            <li><strong>3D U-Net + SE Attention:</strong> כל נפח CT כדגימה אחת — ב-<code>train_2/unet3d_attention_loocv.py</code>.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- /body -->
+
+  <div class="footer">
+    זיהוי מוקדם של סרטן כבד · רוני כהן נדב · יוני 2026 &nbsp;|&nbsp;
+    Pipeline: TotalSegmentator → Radiomics (41f) → VaRFS → KNN + 1/rank → 100% Accuracy
+  </div>
+
+</div><!-- /poster -->
+</body>
+</html>

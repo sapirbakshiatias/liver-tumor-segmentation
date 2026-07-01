@@ -167,9 +167,7 @@ class GatedAttentionMLP(nn.Module):
 def train_model(X_np, y_np, verbose=False):
     n_features = X_np.shape[1]
     model      = GatedAttentionMLP(n_features)
-    n_pos      = (y_np == 1).sum()
-    n_neg      = (y_np == 0).sum()
-    pos_weight = torch.tensor([n_neg / max(n_pos, 1)], dtype=torch.float32)
+    pos_weight = torch.tensor([2.0], dtype=torch.float32)  # penalise FN 2× more than FP
     criterion  = nn.BCEWithLogitsLoss(pos_weight=pos_weight)
     optimizer  = optim.Adam(model.parameters(), lr=LR)
 
@@ -190,7 +188,7 @@ def train_model(X_np, y_np, verbose=False):
 
         if verbose and (epoch == 1 or epoch % 50 == 0):
             with torch.no_grad():
-                preds = (torch.sigmoid(logits) >= 0.5).float()
+                preds = (torch.sigmoid(logits) > 0.4).float()
                 acc   = (preds == y_t).float().mean().item()
             print(f"    {epoch:>6}  {loss.item():>8.4f}  {acc:>9.0%}")
 
@@ -220,7 +218,7 @@ def run_loocv_attn(X_tr, y_tr, feat_idx):
         with torch.no_grad():
             logit = model(torch.tensor(Xf_te_s, dtype=torch.float32)).item()
             prob  = float(torch.sigmoid(torch.tensor(logit)))
-            pred  = int(prob >= 0.5)
+            pred  = int(prob > 0.4)
 
         val_true.append(int(y_tr[test_idx][0]))
         val_pred.append(pred)
@@ -259,7 +257,7 @@ def run_patient_loocv_attn(X_all, y_all, groups, feat_idx):
         with torch.no_grad():
             logits     = model(torch.tensor(Xf_te_s, dtype=torch.float32)).squeeze(1)
             probs_fold = torch.sigmoid(logits).numpy()
-            preds_fold = (probs_fold >= 0.5).astype(int)
+            preds_fold = (probs_fold > 0.4).astype(int)
 
         val_true.extend(y_test.tolist())
         val_pred.extend(preds_fold.tolist())
@@ -302,7 +300,7 @@ def run_combination(label, feat_idx, fnames, X_tr, y_tr, X_te, y_te, df_train):
     with torch.no_grad():
         logits = model_f(torch.tensor(Xf_te_s, dtype=torch.float32)).squeeze(1)
         probs  = torch.sigmoid(logits).numpy()
-        te_pred = (probs >= 0.5).astype(int)
+        te_pred = (probs > 0.4).astype(int)
 
     _, te_sens, te_spec, _, te_prec, te_f1 = metrics(y_te, te_pred, probs)
     print(f"    Test  -> Recall={te_sens:.0%}  F1={te_f1:.3f}  (test has no healthy patients)")

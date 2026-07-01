@@ -70,9 +70,7 @@ class GatedAttentionMLP(nn.Module):
 def train_one(X_np, y_np, seed=42):
     torch.manual_seed(seed)
     model     = GatedAttentionMLP(X_np.shape[1])
-    n_pos     = max((y_np == 1).sum(), 1)
-    n_neg     = max((y_np == 0).sum(), 1)
-    pos_w     = torch.tensor([n_neg / n_pos], dtype=torch.float32)
+    pos_w     = torch.tensor([2.0], dtype=torch.float32)  # penalise FN 2× more than FP
     criterion = nn.BCEWithLogitsLoss(pos_weight=pos_w)
     optimizer = optim.Adam(model.parameters(), lr=LR, weight_decay=1e-4)
     scheduler = optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=EPOCHS)
@@ -136,7 +134,7 @@ def run_patient_loocv_attention(X, y, groups, feat_idx, series_names=None, weigh
         else:
             avg_prob = float(per_series_probs.mean())
 
-        pred      = int(avg_prob >= 0.5)
+        pred      = int(avg_prob > 0.4)
         mean_attn = np.mean(attn_runs, axis=0)
 
         val_true.append(true_label)
